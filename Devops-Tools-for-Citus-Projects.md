@@ -45,19 +45,19 @@ This script is reponsible for updating version information in package configurat
 
 **Arguments**
 
---gh_token: Personal Access Token (PAT) for Github to be used
+>    --gh_token: Personal Access Token (PAT) for Github to be used
 
---prj_name: Project to be updated. 
+>    --prj_name: Project to be updated. 
 
---tag_name: Version to be released should be tagged in the project repo. This is the tag for the release. Should start with v e.g v10.2.0
+>    --tag_name: Version to be released should be tagged in the project repo. This is the tag for the release. Should start with v e.g v10.2.0
 
---email: Email to be written in changelog and to author the PR
+>    --email: Email to be written in changelog and to author the PR
 
---name: Name to be written in changelog and to author the PR
+>    --name: Name to be written in changelog and to author the PR
 
---pipeline: If set, project code will not be cloned. 
+>    --pipeline: If set, project code will not be cloned. 
 
---exec_path: If pipeline is set, this parameter is mandatory. Path of project packaging code and configuration files
+>    --exec_path: If pipeline is set, this parameter is mandatory. Path of project packaging code and configuration files
 
 If you are using without pipeline parameter, packaging project code is cloned and at the end of the operation cloned code weill be deleted.
 If pipeline parameter is passed. then exec_path which is the path for the existing packaging code should be provided.
