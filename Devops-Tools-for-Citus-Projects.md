@@ -72,13 +72,13 @@ This script updates pgxn configuration files and creates a PR for changes to be 
 
 **Arguments**
 
---gh_token: Personal Access Token (PAT) for Github to be used
+>    --gh_token: Personal Access Token (PAT) for Github to be used
 
---prj_ver: Project version to be released. It is the same as tag except this parameter does not start with v e.g. 10.2.0
+>    --prj_ver: Project version to be released. It is the same as tag except this parameter does not start with v e.g. 10.2.0
 
---pipeline: If set, project code will not be cloned. 
+>    --pipeline: If set, project code will not be cloned. 
 
---exec_path: If pipeline is set, this parameter is mandatory. Path of project packaging code and configuration files
+>    --exec_path: If pipeline is set, this parameter is mandatory. Path of project packaging code and configuration files
 
 If you are using without pipeline parameter, packaging project code is cloned and at the end of the operation cloned code weill be deleted.
 If pipeline parameter is passed. then exec_path which is the path for the existing packaging code should be provided.
@@ -93,20 +93,20 @@ This script creates rpm and deb packages for the given os and distro
 
 **Arguments**
 
---gh_token: Personal Access Token (PAT) for Github to be used
+>    --gh_token: Personal Access Token (PAT) for Github to be used
 
---platform: Platform of the package to be created
+>    --platform: Platform of the package to be created
 
---build_type: Defines the package whethere release or nightly. Nightly packages are created from main branch, release packages are created from tag to be provided in pkgvars file in packaging files
+>    --build_type: Defines the package whethere release or nightly. Nightly packages are created from main branch, release packages are created from tag to be provided in pkgvars file in packaging files
 
---secret_key: gpg key to be used for signing packages after creating a local gpg key you can export as parameter and use it here
+>    --secret_key: gpg key to be used for signing packages after creating a local gpg key you can export as parameter and use it here
 export PACKAGING_SECRET_KEY=$(gpg --batch --export-secret-keys -a <key identifier>| base64)
 
---passphrase: passphrase for the secret key
+>    --passphrase: passphrase for the secret key
 
---output_dir: path of the packages to be created
+>    --output_dir: path of the packages to be created
 
---input_files:dir: Path of the packaging files to be used for packaging
+>    --input_files:dir: Path of the packaging files to be used for packaging
 
 
 ## [Upload to Package Cloud](https://github.com/citusdata/tools/blob/develop/packaging_automation/upload_to_package_cloud.py)
@@ -120,17 +120,17 @@ Uploads built packages into given packagecloud repository. If current branch is 
 
 **Arguments**
 
---platform: Platform of the package to be created
+>    --platform: Platform of the package to be created
 
---package_cloud_api_token: Api token for package cloud to be used for package push
+>    --package_cloud_api_token: Api token for package cloud to be used for package push
 
---repository_name: repository name of the package to be published
+>    --repository_name: repository name of the package to be published
 
---output_file_path: the path of the packages to be published
+>    --output_file_path: the path of the packages to be published
 
---current_branch: current branch that this script is being executed
+>    --current_branch: current branch that this script is being executed
 
---main_branch: main branch of the project to be checked
+>    --main_branch: main branch of the project to be checked
 
 
 # Docker Tools
@@ -146,13 +146,13 @@ This script updates versions in Dockerfiles
 
 **Arguments**
 
---gh_token: Personal Access Token (PAT) for Github to be used
+>    --gh_token: Personal Access Token (PAT) for Github to be used
 
---prj_ver: Project version to be released. It is the same as tag except this parameter does not start with v e.g. 10.2.0
+>    --prj_ver: Project version to be released. It is the same as tag except this parameter does not start with v e.g. 10.2.0
 
---pipeline: If set, project code will not be cloned. 
+>    --pipeline: If set, project code will not be cloned. 
 
---exec_path: If pipeline is set, this parameter is mandatory. Path of project packaging code and configuration files
+>    --exec_path: If pipeline is set, this parameter is mandatory. Path of project packaging code and configuration files
 
 
 ## [Publish Docker](https://github.com/citusdata/tools/blob/develop/packaging_automation/publish_docker.py)
@@ -183,15 +183,15 @@ Builds and publishes docker images with the configured files with the update_doc
 
 **Arguments**
 
---pipeline_trigger_type: Trigger type of the script which changes the script's flow and behaviour
+>    --pipeline_trigger_type: Trigger type of the script which changes the script's flow and behaviour
 
---manuel_trigger_type: This argument is required when pipeline_trigger_type is set as workflow_dispatch. If set as tags, builds images and tags with tag name. Major minor and patch versions will be created as well
+>    --manuel_trigger_type: This argument is required when pipeline_trigger_type is set as workflow_dispatch. If set as tags, builds images and tags with tag name. Major minor and patch versions will be created as well
 
---tag_name: This argument is required when manual_trigger_type is set as tags. 
+>    --tag_name: This argument is required when manual_trigger_type is set as tags. 
 
---image_type: When pipeline_trigger_type is push, this argument is set to decide which image is built and published
+>    --image_type: When pipeline_trigger_type is push, this argument is set to decide which image is built and published
 
---github_ref: This argument is set by Github actions which is in refs/heads/<branch_name> format in branch push and /refs/tags/<tag_name> in tag push
+>    --github_ref: This argument is set by Github actions which is in refs/heads/<branch_name> format in branch push and /refs/tags/<tag_name> in tag push
 Branch name/tag name is extracted from this parameter and the extracted parameter is used to decide whether images published or not
 
 
