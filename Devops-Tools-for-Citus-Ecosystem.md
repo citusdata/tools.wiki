@@ -20,10 +20,15 @@ Usage
 python -m tools.packaging_automation.prepare_release --gh_token <gh_token> --prj_name [citus|citus_enterprise]  --prj_ver <prj_ver> --schema_version <schema_version> [--cherry_pick_enabled --earliest_pr_date <Y.m.d>]
 
 --gh_token: Personal Access Token (PAT) for Github to be used
+
 --prj_name: Project to be configured
+
 --prj_ver: Version of the project to be released e.g. 10.2.0
+
 --schema_version: schema version to be updated in configuration files
+
 --cherry_pick_enabled: If used, the script cherry_picks all the PR's with backport label after earliest_pr_date
+
 --earliest_pr_date: Used if cherry_pick_enabled is set. Start date for the PR's to be cherry-picked
 
 
@@ -36,11 +41,17 @@ Usage
 python -m tools.packaging_automation.update_package_properties --gh_token <gh-token> --prj_name [citus|citus_enterprise|pg_auto_failover|pg_auto_failover_enterprise] --tag_name <tag_name> [--fancy_version_no <version_no>] --email <email> --name <name> [--pipeline --exec_path <exec_path>]
 
 --gh_token: Personal Access Token (PAT) for Github to be used
+
 --prj_name: Project to be updated. 
+
 --tag_name: Version to be released should be tagged in the project repo. This is the tag for the release. Should start with v e.g v10.2.0
+
 --email: Email to be written in changelog and to author the PR
+
 --name: Name to be written in changelog and to author the PR
+
 --pipeline: If set, project code will not be cloned. 
+
 --exec_path: If pipeline is set, this parameter is mandatory. Path of project packaging code and configuration files
 
 If you are using without pipeline parameter, packaging project code is cloned and at the end of the operation cloned code weill be deleted.
@@ -55,8 +66,11 @@ Usage
 python -m tools.packaging_automation.update_pgxn --gh_token <github_token> --prj_ver <prj_ver>  [--pipeline --exec_path <exec_path>]
 
 --gh_token: Personal Access Token (PAT) for Github to be used
+
 --prj_ver: Project version to be released. It is the same as tag except this parameter does not start with v e.g. 10.2.0
+
 --pipeline: If set, project code will not be cloned. 
+
 --exec_path: If pipeline is set, this parameter is mandatory. Path of project packaging code and configuration files
 
 If you are using without pipeline parameter, packaging project code is cloned and at the end of the operation cloned code weill be deleted.
@@ -71,13 +85,20 @@ Usage
 python -m  tools.packaging_automation.citus_package --gh_token <gh_token> --platform [el/7|ol/7|el/8|debian/stretch|debian/buster|debian/bullseye|ubuntu/bionic|ubuntu/focal] --build_type [release|nightly] --secret_key <packaging_secret_key> --passphrase <packaging_passphrase> --output_dir <output_dir> --input_files_dir <input_dir>
 
 --gh_token: Personal Access Token (PAT) for Github to be used
+
 --platform: Platform of the package to be created
+
 --build_type: Defines the package whethere release or nightly. Nightly packages are created from main branch, release packages are created from tag to be provided in pkgvars file in packaging files
+
 --secret_key: gpg key to be used for signing packages after creating a local gpg key you can export as parameter and use it here
 export PACKAGING_SECRET_KEY=$(gpg --batch --export-secret-keys -a <key identifier>| base64)
+
 --passphrase: passphrase for the secret key
+
 --output_dir: path of the packages to be created
+
 --input_files:dir: Path of the packaging files to be used for packaging
+
 
 [Upload to Package Cloud] (https://github.com/citusdata/tools/blob/develop/packaging_automation/upload_to_package_cloud.py)
 
@@ -88,10 +109,15 @@ Usage
 python -m  tools.packaging_automation.upload_to_package_cloud --platform [el/7|ol/7|el/8|debian/stretch|debian/buster|debian/bullseye|ubuntu/bionic|ubuntu/focal] --package_cloud_api_token <package_cloud_api_token> --repository_name <repo_name> --output_file_path <output_path> --current_branch <current_branch> --main_branch <main_branch>
 
 --platform: Platform of the package to be created
+
 --package_cloud_api_token: Api token for package cloud to be used for package push
+
 --repository_name: repository name of the package to be published
+
 --output_file_path: the path of the packages to be published
+
 --current_branch: current branch that this script is being executed
+
 --main_branch: main branch of the project to be checked
 
 
