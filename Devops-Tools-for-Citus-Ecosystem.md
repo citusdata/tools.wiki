@@ -5,9 +5,31 @@ Installation
 1. git clone --depth=1  https://github.com/citusdata/tools.git tools
 2. python -m pip install -r tools/packaging_automation/requirements.txt
 
+
+
+
+
+
+
 Packaging Tools
 
 These are the scripts to be able to create packages for Citus Projects
+
+[Prepare Release](https://github.com/citusdata/tools/blob/develop/packaging_automation/prepare_release.py)
+
+This script prepares the code to be packaged to packaging process. This script should be executed before tagging to update required configurations and create required branches
+
+Usage
+
+python -m tools.packaging_automation.prepare_release --gh_token <gh_token> --prj_name [citus|citus_enterprise]  --prj_ver <prj_ver> --schema_version <schema_version> [--cherry_pick_enabled --earliest_pr_date <Y.m.d>]
+
+--gh_token: Personal Access Token (PAT) for Github to be used
+--prj_name: Project to be configured
+--prj_ver: Version of the project to be released e.g. 10.2.0
+--schema_version: schema version to be updated in configuration files
+--cherry_pick_enabled: If used, the script cherry_picks all the PR's with backport label after earliest_pr_date
+--earliest_pr_date: Used if cherry_pick_enabled is set. Start date for the PR's to be cherry-picked
+
 
 [Update Package Properties](https://github.com/citusdata/tools/blob/develop/packaging_automation/update_package_properties.py)
 
@@ -60,6 +82,24 @@ export PACKAGING_SECRET_KEY=$(gpg --batch --export-secret-keys -a <key identifie
 --passphrase: passphrase for the secret key
 --output_dir: path of the packages to be created
 --input_files:dir: Path of the packaging files to be used for packaging
+
+[Upload to Package Cloud] (https://github.com/citusdata/tools/blob/develop/packaging_automation/upload_to_package_cloud.py)
+
+Uploads built packages into given packagecloud repository. If current branch is not equal to main branch, packages will not be pushed. 
+
+Usage
+
+python -m  tools.packaging_automation.upload_to_package_cloud --platform [el/7|ol/7|el/8|debian/stretch|debian/buster|debian/bullseye|ubuntu/bionic|ubuntu/focal] --package_cloud_api_token <package_cloud_api_token> --repository_name <repo_name> --output_file_path <output_path> --current_branch <current_branch> --main_branch <main_branch>
+
+--platform: Platform of the package to be created
+--package_cloud_api_token: Api token for package cloud to be used for package push
+--repository_name: repository name of the package to be published
+--output_file_path: the path of the packages to be published
+--current_branch: current branch that this script is being executed
+--main_branch: main branch of the project to be checked
+
+
+
 
 
 
