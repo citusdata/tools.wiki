@@ -192,6 +192,7 @@ Builds and publishes docker images with the configured files with the update_doc
 >    --image_type: When pipeline_trigger_type is push, this argument is set to decide which image is built and published
 
 >    --github_ref: This argument is set by Github actions which is in refs/heads/<branch_name> format in branch push and /refs/tags/<tag_name> in tag push
+
 Branch name/tag name is extracted from this parameter and the extracted parameter is used to decide whether images published or not
 
 
