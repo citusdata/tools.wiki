@@ -2,8 +2,8 @@ This repo includes all scripts and tools being used by Citus projects. Scripts a
 
 Installation
 
-1. git clone --depth=1  https://github.com/citusdata/tools.git tools
-2. python -m pip install -r tools/packaging_automation/requirements.txt
+1. `git clone --depth=1  https://github.com/citusdata/tools.git tools`
+2. `python -m pip install -r tools/packaging_automation/requirements.txt`
 
 
 
