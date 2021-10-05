@@ -17,21 +17,21 @@ This script prepares the code to be packaged to packaging process. This script s
 
 ### Usage
 
-python -m tools.packaging_automation.prepare_release --gh_token <gh_token> --prj_name [citus|citus_enterprise]  --prj_ver <prj_ver> --schema_version <schema_version> [--cherry_pick_enabled --earliest_pr_date <Y.m.d>]
+`python -m tools.packaging_automation.prepare_release --gh_token <gh_token> --prj_name [citus|citus_enterprise]  --prj_ver <prj_ver> --schema_version <schema_version> [--cherry_pick_enabled --earliest_pr_date <Y.m.d>]`
 
-**Arguments**
+>**Arguments**
 
---gh_token: Personal Access Token (PAT) for Github to be used
+>--gh_token: Personal Access Token (PAT) for Github to be used
 
---prj_name: Project to be configured
+>--prj_name: Project to be configured
 
---prj_ver: Version of the project to be released e.g. 10.2.0
+>--prj_ver: Version of the project to be released e.g. 10.2.0
 
---schema_version: schema version to be updated in configuration files
+>--schema_version: schema version to be updated in configuration files
 
---cherry_pick_enabled: If used, the script cherry_picks all the PR's with backport label after earliest_pr_date
+>--cherry_pick_enabled: If used, the script cherry_picks all the PR's with backport label after earliest_pr_date
 
---earliest_pr_date: Used if cherry_pick_enabled is set. Start date for the PR's to be cherry-picked
+>--earliest_pr_date: Used if cherry_pick_enabled is set. Start date for the PR's to be cherry-picked
 
 
 ## [Update Package Properties](https://github.com/citusdata/tools/blob/develop/packaging_automation/update_package_properties.py)
