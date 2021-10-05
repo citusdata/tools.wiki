@@ -19,6 +19,8 @@ This script prepares the code to be packaged to packaging process. This script s
 
 python -m tools.packaging_automation.prepare_release --gh_token <gh_token> --prj_name [citus|citus_enterprise]  --prj_ver <prj_ver> --schema_version <schema_version> [--cherry_pick_enabled --earliest_pr_date <Y.m.d>]
 
+**Arguments**
+
 --gh_token: Personal Access Token (PAT) for Github to be used
 
 --prj_name: Project to be configured
@@ -39,6 +41,9 @@ This script is reponsible for updating version information in package configurat
 ### Usage
 
 python -m tools.packaging_automation.update_package_properties --gh_token <gh-token> --prj_name [citus|citus_enterprise|pg_auto_failover|pg_auto_failover_enterprise] --tag_name <tag_name> [--fancy_version_no <version_no>] --email <email> --name <name> [--pipeline --exec_path <exec_path>]
+
+
+**Arguments**
 
 --gh_token: Personal Access Token (PAT) for Github to be used
 
@@ -65,6 +70,8 @@ This script updates pgxn configuration files and creates a PR for changes to be 
 
 python -m tools.packaging_automation.update_pgxn --gh_token <github_token> --prj_ver <prj_ver>  [--pipeline --exec_path <exec_path>]
 
+**Arguments**
+
 --gh_token: Personal Access Token (PAT) for Github to be used
 
 --prj_ver: Project version to be released. It is the same as tag except this parameter does not start with v e.g. 10.2.0
@@ -83,6 +90,8 @@ This script creates rpm and deb packages for the given os and distro
 ### Usage 
 
 python -m  tools.packaging_automation.citus_package --gh_token <gh_token> --platform [el/7|ol/7|el/8|debian/stretch|debian/buster|debian/bullseye|ubuntu/bionic|ubuntu/focal] --build_type [release|nightly] --secret_key <packaging_secret_key> --passphrase <packaging_passphrase> --output_dir <output_dir> --input_files_dir <input_dir>
+
+**Arguments**
 
 --gh_token: Personal Access Token (PAT) for Github to be used
 
@@ -108,6 +117,9 @@ Uploads built packages into given packagecloud repository. If current branch is 
 
 python -m  tools.packaging_automation.upload_to_package_cloud --platform [el/7|ol/7|el/8|debian/stretch|debian/buster|debian/bullseye|ubuntu/bionic|ubuntu/focal] --package_cloud_api_token <package_cloud_api_token> --repository_name <repo_name> --output_file_path <output_path> --current_branch <current_branch> --main_branch <main_branch>
 
+
+**Arguments**
+
 --platform: Platform of the package to be created
 
 --package_cloud_api_token: Api token for package cloud to be used for package push
@@ -131,6 +143,8 @@ This script updates versions in Dockerfiles
 ### Usage
 
 python -m tools.packaging_automation.update_docker --gh_token <gh_token> --prj_ver <prj_ver> 
+
+**Arguments**
 
 --gh_token: Personal Access Token (PAT) for Github to be used
 
@@ -166,6 +180,8 @@ python -m tools.packaging_automation.publish_docker --pipeline_trigger_type work
 **Publish Docker Manually (Nightly images)**
 
 python -m tools.packaging_automation.publish_docker --pipeline_trigger_type workflow_dispatch  --manual_trigger_type schedule --github_ref refs/heads/master
+
+**Arguments**
 
 --pipeline_trigger_type: Trigger type of the script which changes the script's flow and behaviour
 
