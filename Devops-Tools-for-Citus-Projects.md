@@ -32,11 +32,11 @@ python -m tools.packaging_automation.prepare_release --gh_token <gh_token> --prj
 --earliest_pr_date: Used if cherry_pick_enabled is set. Start date for the PR's to be cherry-picked
 
 
-[Update Package Properties](https://github.com/citusdata/tools/blob/develop/packaging_automation/update_package_properties.py)
+## [Update Package Properties](https://github.com/citusdata/tools/blob/develop/packaging_automation/update_package_properties.py)
 
 This script is reponsible for updating version information in package configuration files
 
-Usage
+### Usage
 
 python -m tools.packaging_automation.update_package_properties --gh_token <gh-token> --prj_name [citus|citus_enterprise|pg_auto_failover|pg_auto_failover_enterprise] --tag_name <tag_name> [--fancy_version_no <version_no>] --email <email> --name <name> [--pipeline --exec_path <exec_path>]
 
@@ -57,11 +57,11 @@ python -m tools.packaging_automation.update_package_properties --gh_token <gh-to
 If you are using without pipeline parameter, packaging project code is cloned and at the end of the operation cloned code weill be deleted.
 If pipeline parameter is passed. then exec_path which is the path for the existing packaging code should be provided.
 
-[Update PGXN](https://github.com/citusdata/tools/blob/develop/packaging_automation/update_pgxn.py)
+## [Update PGXN](https://github.com/citusdata/tools/blob/develop/packaging_automation/update_pgxn.py)
 
 This script updates pgxn configuration files and creates a PR for changes to be reviewed.
 
-Usage
+### Usage
 
 python -m tools.packaging_automation.update_pgxn --gh_token <github_token> --prj_ver <prj_ver>  [--pipeline --exec_path <exec_path>]
 
@@ -76,11 +76,11 @@ python -m tools.packaging_automation.update_pgxn --gh_token <github_token> --prj
 If you are using without pipeline parameter, packaging project code is cloned and at the end of the operation cloned code weill be deleted.
 If pipeline parameter is passed. then exec_path which is the path for the existing packaging code should be provided.
 
-[Citus Package](https://github.com/citusdata/tools/blob/develop/packaging_automation/citus_package.py)
+## [Citus Package](https://github.com/citusdata/tools/blob/develop/packaging_automation/citus_package.py)
 
 This script creates rpm and deb packages for the given os and distro
 
-Usage 
+### Usage 
 
 python -m  tools.packaging_automation.citus_package --gh_token <gh_token> --platform [el/7|ol/7|el/8|debian/stretch|debian/buster|debian/bullseye|ubuntu/bionic|ubuntu/focal] --build_type [release|nightly] --secret_key <packaging_secret_key> --passphrase <packaging_passphrase> --output_dir <output_dir> --input_files_dir <input_dir>
 
@@ -100,11 +100,11 @@ export PACKAGING_SECRET_KEY=$(gpg --batch --export-secret-keys -a <key identifie
 --input_files:dir: Path of the packaging files to be used for packaging
 
 
-[Upload to Package Cloud](https://github.com/citusdata/tools/blob/develop/packaging_automation/upload_to_package_cloud.py)
+## [Upload to Package Cloud](https://github.com/citusdata/tools/blob/develop/packaging_automation/upload_to_package_cloud.py)
 
 Uploads built packages into given packagecloud repository. If current branch is not equal to main branch, packages will not be pushed. 
 
-Usage
+### Usage
 
 python -m  tools.packaging_automation.upload_to_package_cloud --platform [el/7|ol/7|el/8|debian/stretch|debian/buster|debian/bullseye|ubuntu/bionic|ubuntu/focal] --package_cloud_api_token <package_cloud_api_token> --repository_name <repo_name> --output_file_path <output_path> --current_branch <current_branch> --main_branch <main_branch>
 
@@ -121,14 +121,14 @@ python -m  tools.packaging_automation.upload_to_package_cloud --platform [el/7|o
 --main_branch: main branch of the project to be checked
 
 
-Docker Tools
+# Docker Tools
 
 
-[Update Docker](https://github.com/citusdata/tools/blob/develop/packaging_automation/update_docker.py)
+## [Update Docker](https://github.com/citusdata/tools/blob/develop/packaging_automation/update_docker.py)
 
 This script updates versions in Dockerfiles
 
-Usage
+### Usage
 
 python -m tools.packaging_automation.update_docker --gh_token <gh_token> --prj_ver <prj_ver> 
 
@@ -141,29 +141,29 @@ python -m tools.packaging_automation.update_docker --gh_token <gh_token> --prj_v
 --exec_path: If pipeline is set, this parameter is mandatory. Path of project packaging code and configuration files
 
 
-[Publish Docker](https://github.com/citusdata/tools/blob/develop/packaging_automation/publish_docker.py)
+## [Publish Docker](https://github.com/citusdata/tools/blob/develop/packaging_automation/publish_docker.py)
 
 Builds and publishes docker images with the configured files with the update_docker script
 
-Usage
+### Usage
 
-Publish Docker on Branch Push
+**Publish Docker on Branch Push**
 
 python -m tools.packaging_automation.publish_docker --pipeline_trigger_type push --github_ref refs/heads/<branch_name> --image_type [latest|alpine|nightly|postgres_12|postgres_13]
 
-Publish Docker on Tag Push
+**Publish Docker on Tag Push**
 
 python -m tools.packaging_automation.publish_docker --pipeline_trigger_type push --github_ref refs/tags/<tag_name>  --image_type [latest|alpine|nightly|postgres_12|postgres_13]
 
-Publish Docker Manually (Tags)
+**Publish Docker Manually (Tags)**
 
 python -m tools.packaging_automation.publish_docker --pipeline_trigger_type workflow_dispatch  --manual_trigger_type tags --github_ref refs/heads/master --tag_name <tag_name>
 
-Publish Docker Manually (Main images)
+**Publish Docker Manually (Main images)**
 
 python -m tools.packaging_automation.publish_docker --pipeline_trigger_type workflow_dispatch  --manual_trigger_type main --github_ref refs/heads/master 
 
-Publish Docker Manually (Nightly images)
+**Publish Docker Manually (Nightly images)**
 
 python -m tools.packaging_automation.publish_docker --pipeline_trigger_type workflow_dispatch  --manual_trigger_type schedule --github_ref refs/heads/master
 
