@@ -7,7 +7,7 @@ Installation
 
 
 
-Packaging Tools
+# Packaging Scripts
 
 These are the scripts to be able to create packages for Citus Projects
 
