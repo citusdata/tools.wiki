@@ -40,7 +40,7 @@ This script is reponsible for updating version information in package configurat
 
 ### Usage
 
-python -m tools.packaging_automation.update_package_properties --gh_token <gh-token> --prj_name [citus|citus_enterprise|pg_auto_failover|pg_auto_failover_enterprise] --tag_name <tag_name> [--fancy_version_no <version_no>] --email <email> --name <name> [--pipeline --exec_path <exec_path>]
+`python -m tools.packaging_automation.update_package_properties --gh_token <gh-token> --prj_name [citus|citus_enterprise|pg_auto_failover|pg_auto_failover_enterprise] --tag_name <tag_name> [--fancy_version_no <version_no>] --email <email> --name <name> [--pipeline --exec_path <exec_path>]`
 
 
 **Arguments**
@@ -68,7 +68,7 @@ This script updates pgxn configuration files and creates a PR for changes to be 
 
 ### Usage
 
-python -m tools.packaging_automation.update_pgxn --gh_token <github_token> --prj_ver <prj_ver>  [--pipeline --exec_path <exec_path>]
+`python -m tools.packaging_automation.update_pgxn --gh_token <github_token> --prj_ver <prj_ver>  [--pipeline --exec_path <exec_path>]`
 
 **Arguments**
 
@@ -89,7 +89,7 @@ This script creates rpm and deb packages for the given os and distro
 
 ### Usage 
 
-python -m  tools.packaging_automation.citus_package --gh_token <gh_token> --platform [el/7|ol/7|el/8|debian/stretch|debian/buster|debian/bullseye|ubuntu/bionic|ubuntu/focal] --build_type [release|nightly] --secret_key <packaging_secret_key> --passphrase <packaging_passphrase> --output_dir <output_dir> --input_files_dir <input_dir>
+`python -m  tools.packaging_automation.citus_package --gh_token <gh_token> --platform [el/7|ol/7|el/8|debian/stretch|debian/buster|debian/bullseye|ubuntu/bionic|ubuntu/focal] --build_type [release|nightly] --secret_key <packaging_secret_key> --passphrase <packaging_passphrase> --output_dir <output_dir> --input_files_dir <input_dir>`
 
 **Arguments**
 
@@ -115,7 +115,7 @@ Uploads built packages into given packagecloud repository. If current branch is 
 
 ### Usage
 
-python -m  tools.packaging_automation.upload_to_package_cloud --platform [el/7|ol/7|el/8|debian/stretch|debian/buster|debian/bullseye|ubuntu/bionic|ubuntu/focal] --package_cloud_api_token <package_cloud_api_token> --repository_name <repo_name> --output_file_path <output_path> --current_branch <current_branch> --main_branch <main_branch>
+`python -m  tools.packaging_automation.upload_to_package_cloud --platform [el/7|ol/7|el/8|debian/stretch|debian/buster|debian/bullseye|ubuntu/bionic|ubuntu/focal] --package_cloud_api_token <package_cloud_api_token> --repository_name <repo_name> --output_file_path <output_path> --current_branch <current_branch> --main_branch <main_branch>`
 
 
 **Arguments**
@@ -142,7 +142,7 @@ This script updates versions in Dockerfiles
 
 ### Usage
 
-python -m tools.packaging_automation.update_docker --gh_token <gh_token> --prj_ver <prj_ver> 
+`python -m tools.packaging_automation.update_docker --gh_token <gh_token> --prj_ver <prj_ver> `
 
 **Arguments**
 
@@ -163,23 +163,23 @@ Builds and publishes docker images with the configured files with the update_doc
 
 **Publish Docker on Branch Push**
 
-python -m tools.packaging_automation.publish_docker --pipeline_trigger_type push --github_ref refs/heads/<branch_name> --image_type [latest|alpine|nightly|postgres_12|postgres_13]
+`python -m tools.packaging_automation.publish_docker --pipeline_trigger_type push --github_ref refs/heads/<branch_name> --image_type [latest|alpine|nightly|postgres_12|postgres_13]`
 
 **Publish Docker on Tag Push**
 
-python -m tools.packaging_automation.publish_docker --pipeline_trigger_type push --github_ref refs/tags/<tag_name>  --image_type [latest|alpine|nightly|postgres_12|postgres_13]
+`python -m tools.packaging_automation.publish_docker --pipeline_trigger_type push --github_ref refs/tags/<tag_name>  --image_type [latest|alpine|nightly|postgres_12|postgres_13]`
 
 **Publish Docker Manually (Tags)**
 
-python -m tools.packaging_automation.publish_docker --pipeline_trigger_type workflow_dispatch  --manual_trigger_type tags --github_ref refs/heads/master --tag_name <tag_name>
+`python -m tools.packaging_automation.publish_docker --pipeline_trigger_type workflow_dispatch  --manual_trigger_type tags --github_ref refs/heads/master --tag_name <tag_name>`
 
 **Publish Docker Manually (Main images)**
 
-python -m tools.packaging_automation.publish_docker --pipeline_trigger_type workflow_dispatch  --manual_trigger_type main --github_ref refs/heads/master 
+`python -m tools.packaging_automation.publish_docker --pipeline_trigger_type workflow_dispatch  --manual_trigger_type main --github_ref refs/heads/master` 
 
 **Publish Docker Manually (Nightly images)**
 
-python -m tools.packaging_automation.publish_docker --pipeline_trigger_type workflow_dispatch  --manual_trigger_type schedule --github_ref refs/heads/master
+`python -m tools.packaging_automation.publish_docker --pipeline_trigger_type workflow_dispatch  --manual_trigger_type schedule --github_ref refs/heads/master`
 
 **Arguments**
 
