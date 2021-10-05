@@ -20,8 +20,7 @@ This script prepares the code to be packaged to packaging process. This script s
 `python -m tools.packaging_automation.prepare_release --gh_token <gh_token> --prj_name [citus|citus_enterprise]  --prj_ver <prj_ver> --schema_version <schema_version> [--cherry_pick_enabled --earliest_pr_date <Y.m.d>]`
 
 > **Arguments**
-
-> --gh_token: Personal Access Token (PAT) for Github to be used
+    --gh_token: Personal Access Token (PAT) for Github to be used
 
 > --prj_name: Project to be configured
 
