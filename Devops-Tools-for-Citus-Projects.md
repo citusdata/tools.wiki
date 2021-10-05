@@ -11,11 +11,11 @@ Installation
 
 These are the scripts to be able to create packages for Citus Projects
 
-[Prepare Release](https://github.com/citusdata/tools/blob/develop/packaging_automation/prepare_release.py)
+## [Prepare Release](https://github.com/citusdata/tools/blob/develop/packaging_automation/prepare_release.py)
 
 This script prepares the code to be packaged to packaging process. This script should be executed before tagging to update required configurations and create required branches
 
-Usage
+### Usage
 
 python -m tools.packaging_automation.prepare_release --gh_token <gh_token> --prj_name [citus|citus_enterprise]  --prj_ver <prj_ver> --schema_version <schema_version> [--cherry_pick_enabled --earliest_pr_date <Y.m.d>]
 
