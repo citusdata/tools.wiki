@@ -100,7 +100,7 @@ export PACKAGING_SECRET_KEY=$(gpg --batch --export-secret-keys -a <key identifie
 --input_files:dir: Path of the packaging files to be used for packaging
 
 
-[Upload to Package Cloud] (https://github.com/citusdata/tools/blob/develop/packaging_automation/upload_to_package_cloud.py)
+[Upload to Package Cloud](https://github.com/citusdata/tools/blob/develop/packaging_automation/upload_to_package_cloud.py)
 
 Uploads built packages into given packagecloud repository. If current branch is not equal to main branch, packages will not be pushed. 
 
@@ -119,10 +119,6 @@ python -m  tools.packaging_automation.upload_to_package_cloud --platform [el/7|o
 --current_branch: current branch that this script is being executed
 
 --main_branch: main branch of the project to be checked
-
-
-
-
 
 
 
