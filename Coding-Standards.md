@@ -2,10 +2,10 @@ Python is mostly used in packaging infrastructure. We are using [Prospector](htt
 
 ## Installation
 
-pip install prospector[with_everything]
+`pip install prospector[with_everything]`
 
 ## Usage 
 
 In the tools directory execute the command below
 
-prospector
+`prospector`
