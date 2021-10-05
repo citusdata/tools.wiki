@@ -121,6 +121,64 @@ python -m  tools.packaging_automation.upload_to_package_cloud --platform [el/7|o
 --main_branch: main branch of the project to be checked
 
 
+Docker Tools
+
+
+[Update Docker](https://github.com/citusdata/tools/blob/develop/packaging_automation/update_docker.py)
+
+This script updates versions in Dockerfiles
+
+Usage
+
+python -m tools.packaging_automation.update_docker --gh_token <gh_token> --prj_ver <prj_ver> 
+
+--gh_token: Personal Access Token (PAT) for Github to be used
+
+--prj_ver: Project version to be released. It is the same as tag except this parameter does not start with v e.g. 10.2.0
+
+--pipeline: If set, project code will not be cloned. 
+
+--exec_path: If pipeline is set, this parameter is mandatory. Path of project packaging code and configuration files
+
+
+[Publish Docker](https://github.com/citusdata/tools/blob/develop/packaging_automation/publish_docker.py)
+
+Builds and publishes docker images with the configured files with the update_docker script
+
+Usage
+
+Publish Docker on Branch Push
+
+python -m tools.packaging_automation.publish_docker --pipeline_trigger_type push --github_ref refs/heads/<branch_name> --image_type [latest|alpine|nightly|postgres_12|postgres_13]
+
+Publish Docker on Tag Push
+
+python -m tools.packaging_automation.publish_docker --pipeline_trigger_type push --github_ref refs/tags/<tag_name>  --image_type [latest|alpine|nightly|postgres_12|postgres_13]
+
+Publish Docker Manually (Tags)
+
+python -m tools.packaging_automation.publish_docker --pipeline_trigger_type workflow_dispatch  --manual_trigger_type tags --github_ref refs/heads/master --tag_name <tag_name>
+
+Publish Docker Manually (Main images)
+
+python -m tools.packaging_automation.publish_docker --pipeline_trigger_type workflow_dispatch  --manual_trigger_type main --github_ref refs/heads/master 
+
+Publish Docker Manually (Nightly images)
+
+python -m tools.packaging_automation.publish_docker --pipeline_trigger_type workflow_dispatch  --manual_trigger_type schedule --github_ref refs/heads/master
+
+--pipeline_trigger_type: Trigger type of the script which changes the script's flow and behaviour
+
+--manuel_trigger_type: This argument is required when pipeline_trigger_type is set as workflow_dispatch. If set as tags, builds images and tags with tag name. Major minor and patch versions will be created as well
+
+--tag_name: This argument is required when manual_trigger_type is set as tags. 
+
+--image_type: When pipeline_trigger_type is push, this argument is set to decide which image is built and published
+
+--github_ref: This argument is set by Github actions which is in refs/heads/<branch_name> format in branch push and /refs/tags/<tag_name> in tag push
+Branch name/tag name is extracted from this parameter and the extracted parameter is used to decide whether images published or not
+
+
 
 
 
